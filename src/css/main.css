@@ -1,0 +1,9 @@
+/* Punto de entrada de estilos: el orden de las capas importa */
+@import url("./base.css");
+@import url("./header.css");
+@import url("./layout.css");
+@import url("./components.css");
+@import url("./cards.css");
+@import url("./modal.css");
+@import url("./nominees.css");
+@import url("./states.css");

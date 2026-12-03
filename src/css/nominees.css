@@ -1,0 +1,125 @@
+/* Capa de componentes: nominados de la gala dentro de la modal */
+.nominee-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nominee {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 1px 12px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.nominee.is-winner {
+  border-color: var(--gold-soft);
+  background: rgba(200, 149, 43, 0.09);
+}
+
+.nominee-posters {
+  grid-row: 1 / span 2;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nominee-poster {
+  width: 38px;
+  height: 57px;
+  max-width: none;
+  flex-shrink: 0;
+  border-radius: 4px;
+  object-fit: cover;
+  background: var(--border);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 3px 8px rgba(0, 0, 0, 0.45);
+}
+
+.nominee-person {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.nominee-avatar {
+  width: 26px;
+  height: 26px;
+  max-width: none;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--border);
+  box-shadow: 0 0 0 1px rgba(200, 149, 43, 0.45);
+}
+
+.nominee-name {
+  min-width: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.nominee.is-winner .nominee-name {
+  color: var(--gold-light);
+}
+
+.nominee-film {
+  grid-column: 2;
+  align-self: start;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-style: italic;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.nominee-tag {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #14100a;
+  font-size: 0.54rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .nominee {
+    gap: 1px 10px;
+    padding: 7px 10px;
+  }
+
+  .nominee-person {
+    gap: 6px;
+  }
+
+  .nominee-avatar {
+    width: 22px;
+    height: 22px;
+  }
+
+  .nominee-poster {
+    width: 32px;
+    height: 48px;
+  }
+
+  .nominee-tag {
+    padding: 3px 7px;
+    font-size: 0.5rem;
+  }
+}
