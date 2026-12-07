@@ -1,6 +1,7 @@
 /* Capa base: tokens de diseño, reset, tipografía y fondo */
 :root {
   color-scheme: dark;
+
   --primary: #8c1c2f;
   --accent: #c8952b;
   --gold-light: #e8cd82;
@@ -11,8 +12,8 @@
   --text: #ece9e2;
   --text-muted: #a29c92;
   --text-faint: #8a847a;
-  --font-display: "Bodoni Moda", "Playfair Display", Didot, "Bodoni MT", Georgia, serif;
-  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Bodoni Moda", "Playfair Display", didot, "Bodoni MT", georgia, serif;
+  --font-ui: system-ui, -apple-system, "Segoe UI", roboto, sans-serif;
 }
 
 * {
@@ -31,11 +32,7 @@ html {
 
 body {
   margin: 0;
-  background:
-    radial-gradient(1100px 520px at 50% -160px, rgba(200, 149, 43, 0.13), transparent 70%),
-    radial-gradient(900px 700px at 50% 120vh, rgba(140, 28, 47, 0.1), transparent 70%),
-    var(--bg);
-  background-attachment: fixed;
+  background: transparent;
   color: var(--text);
   font-family: var(--font-ui);
   line-height: 1.5;
@@ -48,8 +45,11 @@ body::before {
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(180deg, rgba(11, 11, 14, 0.74), rgba(11, 11, 14, 0.93) 55%, var(--bg) 100%),
-    url("https://images.unsplash.com/photo-1648538874920-5deefcb65673?auto=format&fit=crop&w=1600&q=70") center 12% / cover no-repeat;
+    linear-gradient(180deg, rgba(11, 11, 14, 0.5), rgba(11, 11, 14, 0.82) 55%, var(--bg) 100%),
+    radial-gradient(1100px 520px at 50% -160px, rgba(200, 149, 43, 0.13), transparent 70%),
+    radial-gradient(900px 700px at 50% 120vh, rgba(140, 28, 47, 0.1), transparent 70%),
+    url("https://images.unsplash.com/photo-1648538874920-5deefcb65673?auto=format&fit=crop&w=1600&q=70")
+      center 12% / cover no-repeat;
   pointer-events: none;
 }
 
@@ -96,7 +96,7 @@ h1 {
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
   h1 {
     background: linear-gradient(178deg, #f6e6b4 0%, var(--accent) 58%, #8a6a1f 100%);
-    -webkit-background-clip: text;
+    background-clip: text;
     background-clip: text;
     color: transparent;
   }

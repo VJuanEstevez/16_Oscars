@@ -6,6 +6,9 @@
   "scripts": {
       "dev": "vite",
       "build": "vite build",
+      "data": "node scripts/build-awards-data.mjs",
+    "data:film-wins": "node scripts/build-film-wins.mjs",
+    "data:synopses": "node scripts/build-synopses.mjs",
       "deploy": "pnpm run build && gh-pages -d dist",
       "lint:js": "oxlint src/",
       "lint:js:fix": "oxlint --fix src/",

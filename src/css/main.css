@@ -3,7 +3,10 @@
 @import url("./header.css");
 @import url("./layout.css");
 @import url("./components.css");
+@import url("./scroll-top.css");
 @import url("./cards.css");
 @import url("./modal.css");
+@import url("./modal-film.css");
 @import url("./nominees.css");
 @import url("./states.css");
+@import url("./transitions.css");

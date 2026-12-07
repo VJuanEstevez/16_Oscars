@@ -20,17 +20,23 @@
   font: inherit;
   text-align: center;
   cursor: pointer;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 
 @media (hover: hover) {
   .card:hover {
     border-color: var(--gold-soft);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+    box-shadow:
+      0 26px 58px rgba(0, 0, 0, 0.72),
+      0 10px 22px rgba(0, 0, 0, 0.5);
     transform: translateY(-3px);
   }
 
-  .card:hover .avatar {
+  .card:hover .avatar,
+  .card:hover .card-poster {
     transform: scale(1.03);
   }
 }
@@ -46,6 +52,16 @@
   transition: transform 0.35s ease;
 }
 
+.card-poster {
+  width: 100%;
+  height: auto;
+  max-width: none;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  background: var(--border);
+  transition: transform 0.35s ease;
+}
+
 .person-name {
   padding: 14px 14px 0;
   font-family: var(--font-display);
@@ -57,20 +73,32 @@
   text-wrap: balance;
 }
 
-.award-badge {
+.oscar-count {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.oscar-icon {
+  display: block;
+  width: 19.2px;
+  height: 40.8px;
+  object-fit: cover;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+.award-years {
   align-self: center;
   margin: 10px 14px 0;
-  padding: 4px 12px;
-  border: 1px solid var(--gold-soft);
-  border-radius: 999px;
-  background: rgba(200, 149, 43, 0.07);
-  color: var(--gold-light);
-  font-size: clamp(0.56rem, 0.3vw + 0.48rem, 0.68rem);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  line-height: 1.3;
+  color: var(--text-muted);
+  font-size: clamp(0.6rem, 0.3vw + 0.5rem, 0.72rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
   text-align: center;
-  text-transform: uppercase;
+  text-wrap: balance;
 }
 
 .empty-message {
@@ -109,10 +137,19 @@
     font-size: 0.95rem;
   }
 
-  .award-badge {
+  .oscar-count {
+    gap: 3px;
+    margin-top: 8px;
+  }
+
+  .oscar-icon {
+    width: 16.8px;
+    height: 36px;
+  }
+
+  .award-years {
     margin: 8px 8px 0;
-    padding: 3px 8px;
-    font-size: 0.52rem;
-    letter-spacing: 0.05em;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
   }
 }

@@ -9,10 +9,6 @@ function isTypingField(target) {
   );
 }
 
-function isDrawerOpen() {
-  return document.querySelector(".drawer.is-open") !== null;
-}
-
 function isModalOpen() {
   return document.querySelector("dialog[open]") !== null;
 }
@@ -46,7 +42,7 @@ export function initSearch({ input, clearButton, onChange }) {
       return;
     }
 
-    if (event.key === "/" && !isTypingField(event.target) && !isDrawerOpen() && !isModalOpen()) {
+    if (event.key === "/" && !isTypingField(event.target) && !isModalOpen()) {
       event.preventDefault();
       input.focus();
     }

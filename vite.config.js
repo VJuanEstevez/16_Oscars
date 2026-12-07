@@ -5,6 +5,7 @@ const entry = (file) => fileURLToPath(new URL(file, import.meta.url))
 
 export default defineConfig({
   root: 'src',
+  publicDir: '../public',
   base: './',
   build: {
     outDir: "../dist",
@@ -13,6 +14,8 @@ export default defineConfig({
       input: {
         main: entry('./src/index.html'),
         actors: entry('./src/actors.html'),
+        directors: entry('./src/directors.html'),
+        films: entry('./src/films.html'),
       },
     },
   },

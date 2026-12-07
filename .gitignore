@@ -8,6 +8,9 @@ src/dist/
 # Archivos de caché y temporales de Vite
 .vite/
 
+# Caché del pipeline de datos
+scripts/.cache/
+
 # Archivos del sistema (macOS)
 .DS_Store
 

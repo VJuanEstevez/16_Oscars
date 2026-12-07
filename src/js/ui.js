@@ -1,6 +1,5 @@
-import { countCategories } from "./filters.js";
-
 const IMAGE_BASE = "https://image.tmdb.org/t/p";
+const OSCAR_IMAGE = `${import.meta.env.BASE_URL}Oscar.png`;
 
 export function imageUrl(path, size = "w185") {
   return `${IMAGE_BASE}/${size}${path}`;
@@ -46,32 +45,90 @@ export function createImage(path, className, size = "w185") {
   return image;
 }
 
-export function awardSummary(person) {
-  const total = countCategories(person);
-  const parts = [];
+export function awardSummary(entry, config) {
+  if (config.summaryType === "picture") {
+    const award = entry.awards[0];
+    return `${config.categoryTitles[award.category]} · ${award.year}`;
+  }
 
-  if (total.lead) parts.push(`Principal ${total.lead}`);
-  if (total.supporting) parts.push(`Reparto ${total.supporting}`);
+  if (config.summaryType === "directions") {
+    const total = entry.awards.length;
+    return total === 1 ? "1 premio" : `${total} premios`;
+  }
+
+  const counts = {
+    lead: 0,
+    supporting: 0,
+  };
+
+  entry.awards.forEach((award) => {
+    if (award.category in counts) counts[award.category] += 1;
+  });
+
+  const parts = [];
+  if (counts.lead) parts.push(`Principal ${counts.lead}`);
+  if (counts.supporting) parts.push(`Reparto ${counts.supporting}`);
 
   return parts.join(" · ");
 }
 
-export function createCard(person, onSelect) {
+export function awardYears(entry) {
+  const years = [...new Set(entry.awards.map((award) => award.year))].sort(
+    (a, b) => parseInt(a, 10) - parseInt(b, 10)
+  );
+
+  return years.join(" · ");
+}
+
+export function createOscarCount(count, className = "oscar-count", labels = []) {
+  const row = document.createElement("span");
+  row.className = className;
+
+  const hasLabels = labels.length > 0;
+
+  if (!hasLabels) {
+    row.setAttribute("role", "img");
+    row.setAttribute("aria-label", count === 1 ? "1 premio Oscar" : `${count} premios Oscar`);
+  }
+
+  for (let index = 0; index < count; index += 1) {
+    const label = labels[index] ?? "";
+    const oscar = document.createElement("img");
+    oscar.className = "oscar-icon";
+    oscar.src = OSCAR_IMAGE;
+    oscar.alt = label;
+    if (label) oscar.title = label;
+    oscar.width = 19;
+    oscar.height = 41;
+    oscar.loading = "lazy";
+    oscar.decoding = "async";
+    row.appendChild(oscar);
+  }
+
+  return row;
+}
+
+export function createCard(entry, onSelect, config) {
   const card = document.createElement("button");
   card.type = "button";
-  card.className = "card";
+  card.className = config.kind === "film" ? "card card--film" : "card";
   card.setAttribute("aria-haspopup", "dialog");
-  card.appendChild(createImage(person.photo, "avatar", "w342"));
-  card.appendChild(createSpan(person.name, "person-name"));
-  card.appendChild(createSpan(awardSummary(person), "award-badge"));
-  card.addEventListener("click", () => onSelect(person));
+
+  const imageClass = config.kind === "film" ? "card-poster" : "avatar";
+  const image = createImage(entry[config.imageField], imageClass, config.imageSize);
+
+  card.appendChild(image);
+  card.appendChild(createSpan(entry.name, "person-name"));
+  if (config.showOscarCount) card.appendChild(createOscarCount(entry.awards.length));
+  card.appendChild(createSpan(awardYears(entry), "award-years"));
+  card.addEventListener("click", () => onSelect(entry, image));
   return card;
 }
 
-export function renderList(container, people, onSelect) {
+export function renderList(container, entries, onSelect, config) {
   const fragment = document.createDocumentFragment();
 
-  people.forEach((person) => fragment.appendChild(createCard(person, onSelect)));
+  entries.forEach((entry) => fragment.appendChild(createCard(entry, onSelect, config)));
   container.replaceChildren(fragment);
 }
 

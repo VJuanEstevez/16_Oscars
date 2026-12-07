@@ -1,0 +1,103 @@
+/* Capa de transiciones: navegación entre páginas y actualización de resultados */
+@view-transition {
+  navigation: auto;
+}
+
+.site-header {
+  view-transition-name: site-header;
+}
+
+html.is-results-transition .winner-list {
+  view-transition-name: results;
+}
+
+.modal {
+  view-transition-name: modal;
+}
+
+.modal.is-film-transition {
+  view-transition-name: none;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(entry-image) {
+  animation-duration: 0.3s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(modal) {
+  animation: dialog-out 0.16s ease-in both;
+}
+
+::view-transition-new(modal) {
+  animation: dialog-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+  animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+::view-transition-old(results) {
+  animation: results-out 0.18s ease-in both;
+}
+
+::view-transition-new(results) {
+  animation: results-in 0.28s ease-out both;
+}
+
+/* Evita que la animación de entrada compita con la transición de vista */
+html.is-page-transition h1,
+html.is-page-transition .figures,
+html.is-page-transition .search,
+html.is-page-transition .filter-bar,
+html.is-page-transition .section-title,
+html.is-page-transition .winner-list,
+html.is-page-transition .tmdb-notice {
+  animation: none;
+}
+
+@keyframes results-out {
+  to {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes results-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes dialog-out {
+  to {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-old(results),
+  ::view-transition-new(results),
+  ::view-transition-old(modal),
+  ::view-transition-new(modal),
+  ::view-transition-group(modal),
+  ::view-transition-group(entry-image) {
+    animation: none;
+  }
+}

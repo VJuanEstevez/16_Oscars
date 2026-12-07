@@ -160,7 +160,7 @@ export const photos = {
   "Charlotte Rampling": "/7fhg5FCcl0VfYERP5D0unpybqgx.jpg",
   "Charlton Heston": "/mJabHWZrjlFiF8U8Bbr8lSFtLX6.jpg",
   "Chazz Palminteri": "/mCbjKVyE5B2tleshbJw44tw3ktZ.jpg",
-  "Cher": "/yDglV70XMu2cBWZigp5Jxd4etfv.jpg",
+  Cher: "/yDglV70XMu2cBWZigp5Jxd4etfv.jpg",
   "Chester Morris": "/98EYrbrIgYGSuIpeRFgPbMA0bY2.jpg",
   "Chief Dan George": "/k3sNxQ0Mflr0KhCQSciKOuhuCGR.jpg",
   "Chill Wills": "/uk1BljEiYkzSd7ihp7SJIpBVI3u.jpg",
@@ -619,7 +619,7 @@ export const photos = {
   "Maggie McNamara": "/8fX0OV91rHveFi8yfMuQ0vVRZCM.jpg",
   "Maggie Smith": "/hjoWy2WB7RayROumynH3wuCa9aL.jpg",
   "Mahershala Ali": "/9ZmSejm5lnUVY5IJ1iNx2QEjnHb.jpg",
-  "Mako": "/x0dZQHKQOZ1ancuRw8slO3rAiPq.jpg",
+  Mako: "/x0dZQHKQOZ1ancuRw8slO3rAiPq.jpg",
   "Marcello Mastroianni": "/bfLnFfNfMC73Q7WW90xQy2PvRZm.jpg",
   "Marcia Gay Harden": "/5vxcHIHABJxqhweAsTiXVOhT4SE.jpg",
   "Mare Winningham": "/pl4Cq1uCs8ajVxZkJ7Qd4XjD2P2.jpg",
@@ -951,7 +951,7 @@ export const photos = {
   "Tommy Lee Jones": "/mCiZNRAzbnPojJEZwVZWLw9kzxR.jpg",
   "Toni Collette": "/lzXRh16qe4HHeBN6tMyw0DHvaMn.jpg",
   "Tony Curtis": "/6Pj1XkYdI5Wc40Jl0UxJk8PPwlY.jpg",
-  "Topol": "/Ah6ZOrg9AmeqPU04qUGF5eon2Fv.jpg",
+  Topol: "/Ah6ZOrg9AmeqPU04qUGF5eon2Fv.jpg",
   "Trevor Howard": "/6HDJGXcedqyHx7oCPtUdCXn4z76.jpg",
   "Troy Kotsur": "/24K3og12jGBGL9dqH5OYFdjF9wu.jpg",
   "Tuesday Weld": "/yp9Ng5tjVhhws17CgVqWWEEbqrb.jpg",
@@ -1000,5 +1000,5 @@ export const photos = {
   "Yuh-jung Youn": "/rSoSAX85gvPNSWmWXcCaJ2eBPrp.jpg",
   "Yul Brynner": "/8D1cJIcImp8UZWLjqn2aNrqfloM.jpg",
   "Yura Borisov": "/zLcD2UmXJG6m3qOQhNZs13SQRIp.jpg",
-  "Zoe Saldaña": "/vQBwmsSOAd0JDaEcZ5p43J9xzsY.jpg"
+  "Zoe Saldaña": "/vQBwmsSOAd0JDaEcZ5p43J9xzsY.jpg",
 };
