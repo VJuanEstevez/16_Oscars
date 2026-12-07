@@ -54,7 +54,7 @@
 
 .section-title {
   position: sticky;
-  top: var(--header-height, 0px);
+  top: var(--header-height, 0);
   z-index: 4;
   display: flex;
   align-items: center;

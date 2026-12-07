@@ -172,7 +172,7 @@
 .film-title-button:hover,
 .film-title-button:focus-visible {
   color: var(--gold-light);
-  text-decoration-color: currentColor;
+  text-decoration-color: currentcolor;
 }
 
 .film-title-button:focus-visible {

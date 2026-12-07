@@ -16,8 +16,7 @@ const nominationLoaders = {
   actors: async () => (await import("../data/nominations.js")).nominations,
   directors: async () => (await import("../data/directorNominations.js")).directorNominations,
   films: async () => (await import("../data/pictureNominations.js")).pictureNominations,
-  soundtracks: async () =>
-    (await import("../data/soundtrackNominations.js")).soundtrackNominations,
+  soundtracks: async () => (await import("../data/soundtrackNominations.js")).soundtrackNominations,
 };
 
 const dataPromises = new Map();

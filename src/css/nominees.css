@@ -41,8 +41,8 @@
   width: 7px;
   height: 7px;
   margin-left: auto;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
+  border-right: 2px solid currentcolor;
+  border-bottom: 2px solid currentcolor;
   transform: rotate(45deg) translateY(-1px);
   transition: transform 0.2s ease;
 }

@@ -100,9 +100,7 @@ export function initModal({ dialog }) {
       : awardSummary(entry, config);
     setOscars(entry);
 
-    const awards = entry.awards
-      .slice()
-      .sort((a, b) => parseInt(b.year, 10) - parseInt(a.year, 10));
+    const awards = entry.awards.slice().sort((a, b) => parseInt(b.year, 10) - parseInt(a.year, 10));
     const shownAwards = isFilm ? awards.slice(0, 1) : awards;
     const content = shownAwards.map((award) =>
       createAwardBlock(award, entry, config, isFilm ? null : openFilm)

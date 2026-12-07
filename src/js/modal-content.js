@@ -129,7 +129,10 @@ function createPersonNominee(nominee, isPerson, winnerLabel, year, award, onFilm
 
   const person = document.createElement("div");
   person.className = "nominee-person";
-  person.append(createAvatar(nominee.name, nominee.photo), createSpan(nominee.name, "nominee-name"));
+  person.append(
+    createAvatar(nominee.name, nominee.photo),
+    createSpan(nominee.name, "nominee-name")
+  );
 
   if (onFilmSelect) {
     const { posters, titles } = createFilmLinks(entries, onFilmSelect, {
@@ -143,12 +146,7 @@ function createPersonNominee(nominee, isPerson, winnerLabel, year, award, onFilm
   } else {
     item.appendChild(createPosters(entries));
     item.appendChild(person);
-    item.appendChild(
-      createSpan(
-        entries.map((entry) => entry.title).join(" · "),
-        "nominee-film"
-      )
-    );
+    item.appendChild(createSpan(entries.map((entry) => entry.title).join(" · "), "nominee-film"));
   }
 
   if (winner) item.appendChild(createSpan(winnerLabel, "nominee-tag"));
@@ -200,9 +198,7 @@ export function createAwardBlock(award, entry, config, onFilmSelect) {
 
     const winnerEntry = group?.nominees.find((nominee) => nominee.name === entry.name);
     const winningFilms = winnerEntry
-      ? (winnerEntry.winningFilms ?? winnerEntry.films).map((film) =>
-          filmInfo(film, award.year)
-        )
+      ? (winnerEntry.winningFilms ?? winnerEntry.films).map((film) => filmInfo(film, award.year))
       : award.films.map((film) => filmInfo(film, award.year));
 
     const filmList = document.createElement("span");

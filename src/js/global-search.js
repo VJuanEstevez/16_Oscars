@@ -25,11 +25,7 @@ export function searchSectionsSync(query, currentKey) {
     const isCurrent = key === currentKey;
     const criteria = isCurrent ? state : queryOnly;
     const matched = filterPeople(data, criteria, config);
-    const ordered = sortPeople(
-      matched,
-      isCurrent ? state.order : "alphabetical",
-      config
-    );
+    const ordered = sortPeople(matched, isCurrent ? state.order : "alphabetical", config);
     const shown = isCurrent ? ordered : ordered.slice(0, GROUP_LIMIT);
 
     return {

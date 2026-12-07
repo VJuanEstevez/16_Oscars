@@ -84,7 +84,11 @@ export function initTooltips() {
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") hide();
   });
-  document.addEventListener("close", (event) => {
-    if (event.target instanceof HTMLDialogElement) hide();
-  }, true);
+  document.addEventListener(
+    "close",
+    (event) => {
+      if (event.target instanceof HTMLDialogElement) hide();
+    },
+    true
+  );
 }

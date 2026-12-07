@@ -159,7 +159,9 @@ async function boot() {
     if (hasCategory) elements.categorySelect.value = state.category;
     applyColumns();
 
-    const known = [...elements.decadeSelect.options].some((option) => option.value === state.decade);
+    const known = [...elements.decadeSelect.options].some(
+      (option) => option.value === state.decade
+    );
     if (!known) state.decade = "all";
     elements.decadeSelect.value = state.decade;
   }
