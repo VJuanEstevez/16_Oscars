@@ -191,7 +191,10 @@ export function createAwardBlock(award, entry, config, onFilmSelect) {
   edition.className = "modal-edition";
 
   if (config.kind === "film") {
-    edition.textContent = `${editionLabel(group?.edition)} · Ganadora de la gala`;
+    const parts = [];
+    if (group?.edition) parts.push(editionLabel(group.edition));
+    parts.push("Ganadora de la gala");
+    edition.textContent = parts.join(" · ");
   } else {
     edition.append(`${editionLabel(group?.edition)} · Ganó por `);
 
@@ -243,6 +246,7 @@ export function createAwardBlock(award, entry, config, onFilmSelect) {
   block.appendChild(edition);
 
   if (!group) {
+    if (config.hideMissingNominees) return block;
     const empty = document.createElement("p");
     empty.className = "modal-empty";
     empty.textContent = "No hay datos de nominados para esta edición.";

@@ -2,6 +2,8 @@ const IMAGE_BASE = "https://image.tmdb.org/t/p";
 const OSCAR_IMAGE = `${import.meta.env.BASE_URL}Oscar.png`;
 
 export function imageUrl(path, size = "w185") {
+  if (!path) return "";
+  if (/^https?:\/\//.test(path)) return path;
   return `${IMAGE_BASE}/${size}${path}`;
 }
 
@@ -83,21 +85,21 @@ export function awardYears(entry) {
 export function createOscarCount(count, className = "oscar-count", labels = []) {
   const row = document.createElement("span");
   row.className = className;
+  row.setAttribute("role", "img");
 
-  const hasLabels = labels.length > 0;
-
-  if (!hasLabels) {
-    row.setAttribute("role", "img");
-    row.setAttribute("aria-label", count === 1 ? "1 premio Oscar" : `${count} premios Oscar`);
-  }
+  const headline = count === 1 ? "1 premio Oscar" : `${count} premios Oscar`;
+  row.setAttribute(
+    "aria-label",
+    labels.length > 0 ? `${headline}: ${labels.join(", ")}` : headline
+  );
 
   for (let index = 0; index < count; index += 1) {
     const label = labels[index] ?? "";
     const oscar = document.createElement("img");
     oscar.className = "oscar-icon";
     oscar.src = OSCAR_IMAGE;
-    oscar.alt = label;
-    if (label) oscar.title = label;
+    oscar.alt = "";
+    if (label) oscar.dataset.tooltip = label;
     oscar.width = 19;
     oscar.height = 41;
     oscar.loading = "lazy";
@@ -106,6 +108,12 @@ export function createOscarCount(count, className = "oscar-count", labels = []) 
   }
 
   return row;
+}
+
+function oscarCountFor(entry, config) {
+  if (!config.showOscarCount) return 0;
+  if (config.oscarCount) return config.oscarCount(entry);
+  return entry.awards.length;
 }
 
 export function createCard(entry, onSelect, config) {
@@ -117,9 +125,14 @@ export function createCard(entry, onSelect, config) {
   const imageClass = config.kind === "film" ? "card-poster" : "avatar";
   const image = createImage(entry[config.imageField], imageClass, config.imageSize);
 
+  const count = oscarCountFor(entry, config);
+
   card.appendChild(image);
   card.appendChild(createSpan(entry.name, "person-name"));
-  if (config.showOscarCount) card.appendChild(createOscarCount(entry.awards.length));
+  if (count > 0) {
+    const labels = config.oscarLabels ? config.oscarLabels(entry) : [];
+    card.appendChild(createOscarCount(count, "oscar-count", labels));
+  }
   card.appendChild(createSpan(awardYears(entry), "award-years"));
   card.addEventListener("click", () => onSelect(entry, image));
   return card;

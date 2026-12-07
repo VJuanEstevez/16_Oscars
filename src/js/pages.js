@@ -1,47 +1,20 @@
+import { filmOscarCount, filmOscarLabels } from "./film-oscars.js";
+
 const countWonAwards = (entries) =>
   entries.reduce((total, entry) => total + entry.awards.length, 0);
 
 const countCeremonyAwards = (_entries, nominations) => Object.keys(nominations).length;
 
-const loaders = {
-  actresses: async () => {
-    const [{ actresses }, { nominations }] = await Promise.all([
-      import("../data/actresses.js"),
-      import("../data/nominations.js"),
-    ]);
-    return { data: actresses, nominations };
-  },
-  actors: async () => {
-    const [{ actors }, { nominations }] = await Promise.all([
-      import("../data/actors.js"),
-      import("../data/nominations.js"),
-    ]);
-    return { data: actors, nominations };
-  },
-  directors: async () => {
-    const [{ directors }, { directorNominations }] = await Promise.all([
-      import("../data/directors.js"),
-      import("../data/directorNominations.js"),
-    ]);
-    return { data: directors, nominations: directorNominations };
-  },
-  films: async () => {
-    const [{ bestPictures }, { pictureNominations }] = await Promise.all([
-      import("../data/bestPictures.js"),
-      import("../data/pictureNominations.js"),
-    ]);
-    return { data: bestPictures, nominations: pictureNominations };
-  },
-};
+const countEntries = (entries) => entries.length;
 
 export const pageConfigs = {
   actresses: {
     key: "actresses",
     kind: "person",
+    href: "./",
     summaryType: "acting",
     showOscarCount: true,
     awardsCount: countWonAwards,
-    load: loaders.actresses,
     nouns: ["actriz", "actrices"],
     sectionTitle: "Actrices",
     searchPlaceholder: "Buscar por nombre de actriz o de película",
@@ -53,7 +26,7 @@ export const pageConfigs = {
       alphabetical: "Alfabético",
       awards: "Más premios",
       recent: "Más reciente",
-      oldest: "Año (antiguo → reciente)",
+      oldest: "Más antiguo",
     },
     categories: ["all", "lead", "supporting"],
     categoryLabels: {
@@ -74,10 +47,10 @@ export const pageConfigs = {
   actors: {
     key: "actors",
     kind: "person",
+    href: "actors.html",
     summaryType: "acting",
     showOscarCount: true,
     awardsCount: countWonAwards,
-    load: loaders.actors,
     nouns: ["actor", "actores"],
     sectionTitle: "Actores",
     searchPlaceholder: "Buscar por nombre de actor o de película",
@@ -89,7 +62,7 @@ export const pageConfigs = {
       alphabetical: "Alfabético",
       awards: "Más premios",
       recent: "Más reciente",
-      oldest: "Año (antiguo → reciente)",
+      oldest: "Más antiguo",
     },
     categories: ["all", "lead", "supporting"],
     categoryLabels: {
@@ -110,10 +83,10 @@ export const pageConfigs = {
   directors: {
     key: "directors",
     kind: "person",
+    href: "directors.html",
     summaryType: "directions",
     showOscarCount: true,
     awardsCount: countCeremonyAwards,
-    load: loaders.directors,
     nouns: ["director", "directores"],
     sectionTitle: "Directores",
     searchPlaceholder: "Buscar por nombre de director o de película",
@@ -125,7 +98,7 @@ export const pageConfigs = {
       alphabetical: "Alfabético",
       awards: "Más premios",
       recent: "Más reciente",
-      oldest: "Año (antiguo → reciente)",
+      oldest: "Más antiguo",
     },
     categories: [],
     categoryLabels: {},
@@ -141,9 +114,12 @@ export const pageConfigs = {
   films: {
     key: "films",
     kind: "film",
+    href: "films.html",
     summaryType: "picture",
+    showOscarCount: true,
+    oscarCount: filmOscarCount,
+    oscarLabels: filmOscarLabels,
     awardsCount: countCeremonyAwards,
-    load: loaders.films,
     nouns: ["película", "películas"],
     sectionTitle: "Películas",
     searchPlaceholder: "Buscar por título de película",
@@ -154,7 +130,7 @@ export const pageConfigs = {
     orderLabels: {
       alphabetical: "Alfabético",
       recent: "Más reciente",
-      oldest: "Año (antiguo → reciente)",
+      oldest: "Más antiguo",
     },
     categories: [],
     categoryLabels: {},
@@ -165,5 +141,37 @@ export const pageConfigs = {
     nomineeKind: "film",
     winnerLabel: "Ganadora",
     emptyFilters: "Ninguna película coincide con los filtros seleccionados.",
+  },
+  soundtracks: {
+    key: "soundtracks",
+    kind: "film",
+    href: "soundtracks.html",
+    summaryType: "picture",
+    showOscarCount: true,
+    oscarCount: (entry) => entry.awards.length,
+    oscarLabels: (entry) => entry.awards.map((award) => `Mejor banda sonora · ${award.year}`),
+    awardsCount: countEntries,
+    nouns: ["banda sonora", "bandas sonoras"],
+    sectionTitle: "Banda sonora",
+    searchPlaceholder: "Buscar por título de película o compositor",
+    imageField: "poster",
+    imageSize: "w342",
+    modalImageSize: "w342",
+    orders: ["alphabetical", "recent", "oldest"],
+    orderLabels: {
+      alphabetical: "Alfabético",
+      recent: "Más reciente",
+      oldest: "Más antiguo",
+    },
+    categories: [],
+    categoryLabels: {},
+    categoryTitles: {
+      score: "Mejor banda sonora",
+    },
+    nominationKey: (award) => `soundtracks|score|${award.year}`,
+    nomineeKind: "film",
+    winnerLabel: "Ganadora",
+    hideMissingNominees: true,
+    emptyFilters: "Ninguna banda sonora coincide con los filtros seleccionados.",
   },
 };

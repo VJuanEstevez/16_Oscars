@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bandas sonoras ganadoras del Oscar</title>
+    <meta
+      name="description"
+      content="Todas las bandas sonoras ganadoras del Oscar: películas, compositores, búsqueda, filtros y orden."
+    />
+    <meta name="theme-color" content="#0b0b0e" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Bandas sonoras ganadoras del Oscar" />
+    <meta
+      property="og:description"
+      content="Películas y compositores ganadores del Oscar a la mejor banda sonora."
+    />
+    <meta property="og:locale" content="es_ES" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body data-page="soundtracks">
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="header-titles">
+          <span class="header-logo"><img src="/Oscar.png" alt="" width="2500" height="2500" /></span>
+          <div class="header-title-text">
+            <h1>Ganadores y ganadoras del Oscar</h1>
+            <p class="figures" id="figures">
+              98 ceremonias <span class="separator">·</span> 140 estatuillas
+              <span class="separator">·</span> 140 bandas sonoras <span class="separator">·</span> 1934 —
+              2025
+            </p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <nav class="page-switch" aria-label="Cambiar de página">
+            <a class="page-link" href="./">Actrices</a>
+            <a class="page-link" href="actors.html">Actores</a>
+            <a class="page-link" href="directors.html">Directores</a>
+            <a class="page-link" href="films.html">Películas</a>
+            <a class="page-link" href="soundtracks.html" aria-current="page">Banda sonora</a>
+          </nav>
+        </div>
+        <div class="header-controls">
+          <div class="search" id="search">
+            <div class="search-field">
+              <input
+                class="search-input"
+                type="search"
+                id="search-input"
+                placeholder="Buscar por título de película o compositor"
+                aria-label="Buscar por título de película o compositor"
+                autocomplete="off"
+              />
+              <button
+                class="search-clear"
+                id="search-clear"
+                type="button"
+                aria-label="Limpiar la búsqueda"
+                hidden
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-bar" id="filters">
+            <div class="filter-row">
+              <div class="filter-group">
+                <label class="filter-label" for="order-filter">Orden</label>
+                <select class="filter-select" id="order-filter">
+                  <option value="alphabetical">Alfabético</option>
+                  <option value="recent">Más reciente</option>
+                </select>
+              </div>
+
+              <div class="filter-group" id="category-group" hidden>
+                <label class="filter-label" for="category-filter">Categoría</label>
+                <select class="filter-select" id="category-filter">
+                  <option value="all">Todas</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label class="filter-label" for="decade-filter">Década</label>
+                <select class="filter-select" id="decade-filter"></select>
+              </div>
+
+              <div class="filter-group filter-group--end filter-group--columns">
+                <label class="filter-label" for="columns-range">Columnas</label>
+                <input
+                  class="columns-range"
+                  type="range"
+                  id="columns-range"
+                  min="4"
+                  max="6"
+                  step="1"
+                  value="4"
+                />
+                <output class="columns-value" id="columns-value" for="columns-range">4</output>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container" id="main" tabindex="-1">
+      <p class="result-count" id="result-count" role="status"></p>
+
+      <div class="search-results" id="search-results" hidden></div>
+
+      <section class="section" id="soundtracks" aria-labelledby="soundtracks-title">
+        <h2 class="section-title" id="soundtracks-title">Banda sonora</h2>
+        <div class="winner-list" id="winner-list"></div>
+      </section>
+
+      <div class="empty-state" id="empty-state" hidden></div>
+
+      <p class="tmdb-notice" id="sources">
+        Este producto utiliza la API de TMDB pero no está avalado ni certificado por TMDB.<br />
+        Fotografía de fondo:
+        <a href="https://unsplash.com/photos/S_oSMDZ5Kbg" rel="noopener">Mirko Fabian</a> en
+        Unsplash.
+      </p>
+    </main>
+
+    <dialog class="modal" id="entry-modal" aria-labelledby="modal-title">
+      <div class="modal-panel">
+        <button class="modal-close" type="button" aria-label="Cerrar">✕</button>
+        <header class="modal-header">
+          <img class="modal-avatar" alt="" width="68" height="68" />
+          <div>
+            <h2 class="modal-title" id="modal-title"></h2>
+            <p class="modal-meta"></p>
+          </div>
+        </header>
+        <div class="modal-body"></div>
+      </div>
+    </dialog>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

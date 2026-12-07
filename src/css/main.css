@@ -5,8 +5,10 @@
 @import url("./components.css");
 @import url("./scroll-top.css");
 @import url("./cards.css");
+@import url("./search-results.css");
 @import url("./modal.css");
 @import url("./modal-film.css");
 @import url("./nominees.css");
+@import url("./tooltip.css");
 @import url("./states.css");
 @import url("./transitions.css");

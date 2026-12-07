@@ -34,10 +34,14 @@ h1,
 .figures,
 .search,
 .filter-bar,
-.section-title,
 .winner-list,
 .tmdb-notice {
   animation: appear 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* El título es sticky: solo opacidad, para no alterar su anclaje */
+.section-title {
+  animation: appear-fade 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
 .search,

@@ -1,5 +1,5 @@
-import { filmWins } from "../data/filmWins.js";
 import { createFilmDetail } from "./film-detail.js";
+import { filmOscarLabels } from "./film-oscars.js";
 import { createAwardBlock } from "./modal-content.js";
 import { preloadSynopses } from "./synopses.js";
 import { awardSummary, createOscarCount, setImageSource } from "./ui.js";
@@ -7,25 +7,39 @@ import { runViewTransition } from "./view-transitions.js";
 
 const ENTRY_TRANSITION_NAME = "entry-image";
 
-export function initModal({ dialog, config }) {
+function personOscarLabels(entry, config) {
+  return entry.awards
+    .slice()
+    .sort((a, b) => parseInt(b.year, 10) - parseInt(a.year, 10))
+    .map((award) => {
+      const category = config.categoryTitles[award.category] ?? award.category;
+      return `${category} · ${award.year}`;
+    });
+}
+
+export function initModal({ dialog }) {
   const image = dialog.querySelector(".modal-avatar");
   const title = dialog.querySelector(".modal-title");
   const meta = dialog.querySelector(".modal-meta");
   const body = dialog.querySelector(".modal-body");
   const closeButton = dialog.querySelector(".modal-close");
-  const isFilm = config.kind === "film";
   const panel = dialog.querySelector(".modal-panel");
   const header = dialog.querySelector(".modal-header");
+
+  let config = null;
 
   const personView = document.createElement("div");
   personView.className = "modal-person-view";
   panel.insertBefore(personView, header);
   personView.append(header, body);
 
-  const filmDetail = createFilmDetail({ dialog, personView, personBody: body, config });
+  const filmDetail = createFilmDetail({
+    dialog,
+    personView,
+    personBody: body,
+    getConfig: () => config,
+  });
   panel.appendChild(filmDetail.element);
-
-  dialog.classList.toggle("is-poster", isFilm);
 
   let lastFocused = null;
   let sourceImage = null;
@@ -34,16 +48,23 @@ export function initModal({ dialog, config }) {
   image.addEventListener("error", () => image.classList.add("is-broken"));
 
   function setOscars(entry) {
-    if (!isFilm) return;
-
-    const categories = filmWins[entry.poster] ?? [];
-
-    if (categories.length === 0) {
+    if (config.showOscarCount === false) {
       if (oscarsRow) oscarsRow.hidden = true;
       return;
     }
 
-    const row = createOscarCount(categories.length, "modal-oscars", categories);
+    const labels = config.oscarLabels
+      ? config.oscarLabels(entry)
+      : config.kind === "film"
+        ? filmOscarLabels(entry)
+        : personOscarLabels(entry, config);
+
+    if (labels.length === 0) {
+      if (oscarsRow) oscarsRow.hidden = true;
+      return;
+    }
+
+    const row = createOscarCount(labels.length, "modal-oscars", labels);
 
     if (oscarsRow) oscarsRow.replaceWith(row);
     else meta.after(row);
@@ -62,15 +83,21 @@ export function initModal({ dialog, config }) {
     filmDetail.show({ ...context, film });
   }
 
-  function open(entry, source = null) {
+  function open(entry, nextConfig, source = null) {
+    config = nextConfig;
+    const isFilm = config.kind === "film";
+
     lastFocused = document.activeElement;
     sourceImage = source;
 
     filmDetail.reset();
+    dialog.classList.toggle("is-poster", isFilm);
 
     setImageSource(image, entry[config.imageField], config.modalImageSize);
     title.textContent = entry.name;
-    meta.textContent = awardSummary(entry, config);
+    meta.textContent = entry.composer
+      ? `${awardSummary(entry, config)} · ${entry.composer}`
+      : awardSummary(entry, config);
     setOscars(entry);
 
     const awards = entry.awards

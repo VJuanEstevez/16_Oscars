@@ -1,23 +1,34 @@
-import { allDecades, filterPeople, sortPeople } from "./filters.js";
+import { filterPeople, sortPeople } from "./filters.js";
+import { searchSectionsSync } from "./global-search.js";
+import {
+  populateCategoryOptions,
+  populateOrderOptions,
+  renderDecades,
+  renderFigures,
+} from "./header-controls.js";
+import { initHeaderOffset } from "./header-offset.js";
 import { initModal } from "./modal.js";
 import { pageConfigs } from "./pages.js";
+import { loadSection, preloadSectionData } from "./sections.js";
 import { initScrollTop } from "./scroll-top.js";
+import { renderSearchGroups } from "./search-results.js";
 import { initSearch } from "./search.js";
 import { loadState, state, syncUrl } from "./state.js";
+import { initTooltips } from "./tooltip.js";
 import { renderEmpty, renderList } from "./ui.js";
 import { initCrossDocumentTransitions, runViewTransition } from "./view-transitions.js";
 
-const FILTER_SEPARATOR = " · ";
-
-function yearNumber(year) {
-  return parseInt(year, 10);
+function currentPageKey() {
+  const key = document.body.dataset.page;
+  return key in pageConfigs ? key : "actresses";
 }
 
 async function boot() {
-  const baseConfig = pageConfigs[document.body.dataset.page] ?? pageConfigs.actresses;
-  const { data, nominations } = await baseConfig.load();
-  const config = { ...baseConfig, data, nominations };
+  const pageKey = currentPageKey();
+  const [config] = await Promise.all([loadSection(pageKey), preloadSectionData()]);
+
   const entries = config.data;
+  const nominations = config.nominations;
   const hasCategory = config.categories.length > 0;
 
   const stateOptions = {
@@ -43,6 +54,8 @@ async function boot() {
     columnsValue: document.getElementById("columns-value"),
     winnerList: document.getElementById("winner-list"),
     emptyState: document.getElementById("empty-state"),
+    searchResults: document.getElementById("search-results"),
+    section: document.querySelector(".section"),
     pageLinks: [...document.querySelectorAll(".page-link")],
     figures: document.getElementById("figures"),
     sectionTitle: document.querySelector(".section-title"),
@@ -51,8 +64,9 @@ async function boot() {
 
   let modal;
 
-  function openEntry(entry, source) {
-    modal.open(entry, source);
+  async function openEntry(entry, source, key = pageKey) {
+    const fullConfig = key === pageKey ? config : await loadSection(key);
+    modal.open(entry, fullConfig, source);
   }
 
   function emptyMessage() {
@@ -70,77 +84,9 @@ async function boot() {
     return total === 1 ? `1 ${config.nouns[0]}` : `${total} ${config.nouns[1]}`;
   }
 
-  function renderFigures() {
-    const years = new Set();
-
-    entries.forEach((entry) => {
-      entry.awards.forEach((award) => years.add(award.year));
-    });
-
-    const sortedYears = [...years].sort((a, b) => yearNumber(a) - yearNumber(b));
-    const values = [
-      `${years.size} ceremonias`,
-      `${config.awardsCount(entries, nominations)} estatuillas`,
-      `${entries.length} ${config.nouns[1]}`,
-      `${sortedYears[0]} — ${sortedYears[sortedYears.length - 1]}`,
-    ];
-
-    const fragment = document.createDocumentFragment();
-
-    values.forEach((value, index) => {
-      if (index > 0) {
-        const separator = document.createElement("span");
-        separator.className = "separator";
-        separator.textContent = FILTER_SEPARATOR;
-        fragment.appendChild(separator);
-      }
-
-      fragment.appendChild(document.createTextNode(value));
-    });
-
-    elements.figures.replaceChildren(fragment);
-  }
-
-  function renderDecades() {
-    const options = [{ value: "all", label: "Todas" }].concat(
-      allDecades(entries).map((decade) => ({ value: decade, label: `${decade}s` }))
-    );
-
-    const nodes = options.map(({ value, label }) => {
-      const option = document.createElement("option");
-      option.value = value;
-      option.textContent = label;
-      return option;
-    });
-
-    elements.decadeSelect.replaceChildren(...nodes);
-  }
-
-  function populateOrderOptions() {
-    const nodes = config.orders.map((value) => {
-      const option = document.createElement("option");
-      option.value = value;
-      option.textContent = config.orderLabels[value] ?? value;
-      return option;
-    });
-
-    elements.orderSelect.replaceChildren(...nodes);
-  }
-
-  function populateCategoryOptions() {
-    if (!hasCategory) {
-      elements.categoryGroup.hidden = true;
-      return;
-    }
-
-    const nodes = config.categories.map((value) => {
-      const option = document.createElement("option");
-      option.value = value;
-      option.textContent = config.categoryLabels[value] ?? value;
-      return option;
-    });
-
-    elements.categorySelect.replaceChildren(...nodes);
+  function globalCountLabel(total) {
+    if (total === 0) return "Sin resultados";
+    return total === 1 ? "1 resultado" : `${total} resultados`;
   }
 
   function bindSelect(select, key) {
@@ -163,10 +109,10 @@ async function boot() {
     elements.columnsRange.value = String(state.columns);
     elements.columnsRange.setAttribute("aria-valuetext", `${state.columns} columnas`);
     elements.columnsValue.textContent = String(state.columns);
-    elements.winnerList.style.setProperty("--columns", String(state.columns));
+    document.documentElement.style.setProperty("--columns", String(state.columns));
   }
 
-  function render() {
+  function renderLocal() {
     const shown = sortPeople(filterPeople(entries, state, config), state.order, config);
     const total = shown.length;
 
@@ -176,6 +122,36 @@ async function boot() {
     elements.resultCount.textContent = countLabel(total);
 
     if (total === 0) renderEmpty(elements.emptyState, emptyMessage());
+  }
+
+  function renderGlobal() {
+    const groups = searchSectionsSync(state.query, pageKey);
+    const grouped = Array.isArray(groups) && groups.length > 0;
+
+    if (!grouped) {
+      elements.section.hidden = false;
+      renderSearchGroups(elements.searchResults, [], {});
+      renderLocal();
+      return;
+    }
+
+    const total = renderSearchGroups(elements.searchResults, groups, {
+      onOpen: openEntry,
+      query: state.query,
+    });
+
+    elements.section.hidden = true;
+    elements.emptyState.hidden = true;
+    elements.resultCount.textContent = globalCountLabel(total);
+  }
+
+  function render() {
+    if (state.query) renderGlobal();
+    else {
+      elements.section.hidden = false;
+      renderSearchGroups(elements.searchResults, [], {});
+      renderLocal();
+    }
   }
 
   function syncControls() {
@@ -210,13 +186,17 @@ async function boot() {
     onChange: () => update({ transition: false }),
   });
 
-  modal = initModal({ dialog: elements.modal, config });
+  modal = initModal({ dialog: elements.modal });
 
   loadState(stateOptions);
-  populateOrderOptions();
-  populateCategoryOptions();
-  renderDecades();
-  renderFigures();
+  populateOrderOptions({ select: elements.orderSelect, config });
+  populateCategoryOptions({
+    select: elements.categorySelect,
+    group: elements.categoryGroup,
+    config,
+  });
+  renderDecades({ select: elements.decadeSelect, entries });
+  renderFigures({ container: elements.figures, entries, nominations, config });
   bindSelect(elements.orderSelect, "order");
   if (hasCategory) bindSelect(elements.categorySelect, "category");
   bindSelect(elements.decadeSelect, "decade");
@@ -240,4 +220,6 @@ async function boot() {
 
 initCrossDocumentTransitions();
 initScrollTop();
+initHeaderOffset();
+initTooltips();
 boot();

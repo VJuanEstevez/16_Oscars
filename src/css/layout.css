@@ -53,10 +53,16 @@
 }
 
 .section-title {
+  position: sticky;
+  top: var(--header-height, 0px);
+  z-index: 4;
   display: flex;
   align-items: center;
   gap: 18px;
   margin: 0 0 24px;
+  padding: 12px 0;
+  background: rgba(11, 11, 14, 0.92);
+  backdrop-filter: blur(10px);
   color: var(--accent);
   font-family: var(--font-display);
   font-size: 0.85rem;
@@ -110,6 +116,10 @@
   #search,
   #sources {
     scroll-margin-top: 16px;
+  }
+
+  .section-title {
+    top: 0;
   }
 }
 

@@ -1,6 +1,6 @@
 export const ORDERS = ["alphabetical", "awards", "recent", "oldest"];
 export const CATEGORIES = ["all", "lead", "supporting"];
-export const MIN_COLUMNS = 3;
+export const MIN_COLUMNS = 4;
 export const MAX_COLUMNS = 6;
 export const DEFAULT_COLUMNS = 4;
 

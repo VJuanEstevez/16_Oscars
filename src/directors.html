@@ -47,73 +47,78 @@
             <a class="page-link" href="actors.html">Actores</a>
             <a class="page-link" href="directors.html" aria-current="page">Directores</a>
             <a class="page-link" href="films.html">Películas</a>
+          <a class="page-link" href="soundtracks.html">Banda sonora</a>
           </nav>
         </div>
-        <div class="search" id="search">
-          <div class="search-field">
-            <input
-              class="search-input"
-              type="search"
-              id="search-input"
-              placeholder="Buscar por nombre de director o de película"
-              aria-label="Buscar por nombre de director o de película"
-              autocomplete="off"
-            />
-            <button
-              class="search-clear"
-              id="search-clear"
-              type="button"
-              aria-label="Limpiar la búsqueda"
-              hidden
-            >
-              ✕
-            </button>
+        <div class="header-controls">
+          <div class="search" id="search">
+            <div class="search-field">
+              <input
+                class="search-input"
+                type="search"
+                id="search-input"
+                placeholder="Buscar por nombre de director o de película"
+                aria-label="Buscar por nombre de director o de película"
+                autocomplete="off"
+              />
+              <button
+                class="search-clear"
+                id="search-clear"
+                type="button"
+                aria-label="Limpiar la búsqueda"
+                hidden
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-bar" id="filters">
+            <div class="filter-row">
+              <div class="filter-group">
+                <label class="filter-label" for="order-filter">Orden</label>
+                <select class="filter-select" id="order-filter">
+                  <option value="alphabetical">Alfabético</option>
+                  <option value="awards">Más premios</option>
+                  <option value="recent">Más reciente</option>
+                </select>
+              </div>
+
+              <div class="filter-group" id="category-group" hidden>
+                <label class="filter-label" for="category-filter">Categoría</label>
+                <select class="filter-select" id="category-filter">
+                  <option value="all">Todas</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label class="filter-label" for="decade-filter">Década</label>
+                <select class="filter-select" id="decade-filter"></select>
+              </div>
+
+              <div class="filter-group filter-group--end filter-group--columns">
+                <label class="filter-label" for="columns-range">Columnas</label>
+                <input
+                  class="columns-range"
+                  type="range"
+                  id="columns-range"
+                  min="4"
+                  max="6"
+                  step="1"
+                  value="4"
+                />
+                <output class="columns-value" id="columns-value" for="columns-range">4</output>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </header>
 
     <main class="container" id="main" tabindex="-1">
-      <div class="filter-bar" id="filters">
-        <div class="filter-row">
-          <div class="filter-group">
-            <label class="filter-label" for="order-filter">Orden</label>
-            <select class="filter-select" id="order-filter">
-              <option value="alphabetical">Alfabético</option>
-              <option value="awards">Más premios</option>
-              <option value="recent">Más reciente</option>
-            </select>
-          </div>
-
-          <div class="filter-group" id="category-group" hidden>
-            <label class="filter-label" for="category-filter">Categoría</label>
-            <select class="filter-select" id="category-filter">
-              <option value="all">Todas</option>
-            </select>
-          </div>
-
-          <div class="filter-group">
-            <label class="filter-label" for="decade-filter">Década</label>
-            <select class="filter-select" id="decade-filter"></select>
-          </div>
-
-          <div class="filter-group filter-group--end filter-group--columns">
-            <label class="filter-label" for="columns-range">Columnas</label>
-            <input
-              class="columns-range"
-              type="range"
-              id="columns-range"
-              min="3"
-              max="6"
-              step="1"
-              value="4"
-            />
-            <output class="columns-value" id="columns-value" for="columns-range">4</output>
-          </div>
-        </div>
-      </div>
-
       <p class="result-count" id="result-count" role="status"></p>
+
+      <div class="search-results" id="search-results" hidden></div>
 
       <section class="section" id="directors" aria-labelledby="directors-title">
         <h2 class="section-title" id="directors-title">Directores</h2>

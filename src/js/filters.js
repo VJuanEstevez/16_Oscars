@@ -59,6 +59,8 @@ function matchesQuery(entry, query, config) {
 
   if (normalize(entry.name).includes(needle)) return true;
 
+  if (entry.composer && normalize(entry.composer).includes(needle)) return true;
+
   if (config.kind === "film" && entry.originalTitle) {
     if (normalize(entry.originalTitle).includes(needle)) return true;
   }

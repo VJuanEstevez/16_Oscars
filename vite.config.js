@@ -16,6 +16,7 @@ export default defineConfig({
         actors: entry('./src/actors.html'),
         directors: entry('./src/directors.html'),
         films: entry('./src/films.html'),
+        soundtracks: entry('./src/soundtracks.html'),
       },
     },
   },

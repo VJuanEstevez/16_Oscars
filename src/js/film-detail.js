@@ -1,10 +1,11 @@
-import { setImageSource } from "./ui.js";
+import { filmOscarLabels } from "./film-oscars.js";
+import { createOscarCount, setImageSource } from "./ui.js";
 import { loadSynopses } from "./synopses.js";
 import { runViewTransition } from "./view-transitions.js";
 
 const FILM_TRANSITION_NAME = "film-poster";
 
-export function createFilmDetail({ dialog, personView, personBody, config }) {
+export function createFilmDetail({ dialog, personView, personBody, getConfig }) {
   const element = document.createElement("div");
   element.className = "modal-film-view";
   element.hidden = true;
@@ -49,7 +50,11 @@ export function createFilmDetail({ dialog, personView, personBody, config }) {
   const context = document.createElement("p");
   context.className = "modal-film-context";
 
-  copy.append(title, original, meta, context);
+  const oscars = document.createElement("p");
+  oscars.className = "modal-film-oscars";
+  oscars.hidden = true;
+
+  copy.append(title, original, meta, context, oscars);
   hero.append(poster, copy);
 
   const synopsis = document.createElement("p");
@@ -71,6 +76,7 @@ export function createFilmDetail({ dialog, personView, personBody, config }) {
   let requestId = 0;
 
   function setContent({ film, award, nominee }) {
+    const config = getConfig();
     const category = config.categoryTitles[award.category] ?? award.category;
     const role = nominee.winner ? config.winnerLabel : config.nomineeLabel;
 
@@ -80,6 +86,12 @@ export function createFilmDetail({ dialog, personView, personBody, config }) {
     original.textContent =
       film.originalTitle && film.originalTitle !== film.title ? film.originalTitle : "";
     original.hidden = !original.textContent;
+
+    const labels = filmOscarLabels(film);
+    oscars.hidden = labels.length === 0;
+    if (labels.length > 0) {
+      oscars.replaceChildren(createOscarCount(labels.length, "modal-oscars", labels));
+    }
 
     setImageSource(poster, film.poster, "w342");
 
@@ -181,6 +193,8 @@ export function createFilmDetail({ dialog, personView, personBody, config }) {
     empty.hidden = true;
     original.hidden = true;
     original.textContent = "";
+    oscars.hidden = true;
+    oscars.replaceChildren();
   }
 
   backButton.addEventListener("click", back);

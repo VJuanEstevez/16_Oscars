@@ -105,6 +105,14 @@
   line-height: 1.4;
 }
 
+.modal-film-oscars {
+  margin: 12px 0 0;
+}
+
+.modal-film-oscars .modal-oscars {
+  margin-top: 0;
+}
+
 .modal-film-synopsis {
   max-width: 65ch;
   margin: 22px 0 0;

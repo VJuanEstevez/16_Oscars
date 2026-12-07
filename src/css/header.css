@@ -42,9 +42,36 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 16px 24px;
-  max-width: 80vw;
-  margin: 0 auto;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
   padding: 24px 32px 20px;
+}
+
+/* Fila secundaria: buscador a la izquierda y filtros a la derecha */
+.header-controls {
+  display: flex;
+  flex: 1 0 100%;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  min-width: 0;
+}
+
+.header-controls .filter-bar {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+
+.header-controls .filter-row {
+  justify-content: flex-end;
+  gap: 6px 16px;
+}
+
+/* Los filtros viajan agrupados junto al buscador, no repartidos por la página */
+.header-controls .filter-group--end {
+  margin-left: 0;
 }
 
 .header-titles {
@@ -116,18 +143,19 @@
   color: #14100a;
 }
 
-.header-inner .search {
-  flex: 0 1 320px;
+.header-controls .search {
+  flex: 1 1 320px;
   min-width: 220px;
+  max-width: 400px;
   margin: 0;
 }
 
-.header-inner .search-input {
+.header-controls .search-input {
   padding: 10px 44px 10px 14px;
   font-size: 0.85rem;
 }
 
-.header-inner .search-clear {
+.header-controls .search-clear {
   right: 4px;
   width: 38px;
   height: 38px;
@@ -140,9 +168,17 @@
     backdrop-filter: none;
   }
 
-  .header-inner .search {
+  .header-controls .search {
     flex-basis: 100%;
     max-width: none;
+  }
+
+  .header-controls .filter-bar {
+    flex-basis: 100%;
+  }
+
+  .header-controls .filter-row {
+    justify-content: flex-start;
   }
 }
 

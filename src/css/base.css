@@ -84,6 +84,16 @@ body::before {
   }
 }
 
+@keyframes appear-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 h1 {
   margin: 0;
   font-family: var(--font-display);

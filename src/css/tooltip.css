@@ -1,0 +1,26 @@
+/* Capa de tooltip propio para iconos con data-tooltip */
+.tooltip {
+  position: fixed;
+  z-index: 120;
+  max-width: 260px;
+  padding: 6px 10px;
+  border: 1px solid var(--gold-soft);
+  border-radius: 8px;
+  background: rgba(17, 17, 21, 0.97);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  text-align: center;
+  pointer-events: none;
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.55),
+    0 0 18px rgba(200, 149, 43, 0.18);
+  transform: translateX(-50%);
+}
+
+[data-tooltip] {
+  cursor: help;
+}
