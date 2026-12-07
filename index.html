@@ -1,103 +1,105 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Actrices ganadoras del Oscar</title>
-  <meta name="description" content="Todas las actrices ganadoras del Oscar: premios, películas, nominados de cada gala, búsqueda, filtros y orden.">
-  <meta name="theme-color" content="#0b0b0e">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Actrices ganadoras del Oscar">
-  <meta property="og:description" content="Premios, películas y nominados de cada gala de las actrices galardonadas con el Oscar.">
-  <meta property="og:locale" content="es_ES">
-  <link rel="icon" href="./assets/favicon-BhrZR9W2.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="./assets/main-Cunw6k11.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/main-BpSudU47.css">
+  <meta name="description"
+    content="Todas las actrices ganadoras del Oscar: premios, películas, nominados de cada gala, búsqueda, filtros y orden." />
+  <meta name="theme-color" content="#0b0b0e" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Actrices ganadoras del Oscar" />
+  <meta property="og:description"
+    content="Premios, películas y nominados de cada gala de las actrices galardonadas con el Oscar." />
+  <meta property="og:locale" content="es_ES" />
+  <link rel="icon" href="./assets/favicon-BhrZR9W2.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap"
+    rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/main-Bi1e7J0C.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-DvpHwOuK.css">
 </head>
+
 <body data-page="actresses">
   <a class="skip-link" href="#main">Saltar al contenido</a>
 
   <header class="site-header">
     <div class="header-inner">
-      <h1>Ganadores y ganadoras del Oscar</h1>
+      <div class="header-titles">
+        <span class="header-logo"><img src="./Oscar.png" alt="" width="2500" height="2500" /></span>
+        <div class="header-title-text">
+          <h1>Ganadores y ganadoras del Oscar</h1>
+          <p class="figures" id="figures">
+            98 ceremonias <span class="separator">·</span> 189 estatuillas
+            <span class="separator">·</span> 162 actrices <span class="separator">·</span> 1927/28 —
+            2025
+          </p>
+        </div>
+      </div>
       <div class="header-actions">
         <nav class="page-switch" aria-label="Cambiar de página">
           <a class="page-link" href="./" aria-current="page">Actrices</a>
           <a class="page-link" href="actors.html">Actores</a>
+          <a class="page-link" href="directors.html">Directores</a>
+          <a class="page-link" href="films.html">Películas</a>
+          <a class="page-link" href="soundtracks.html">Banda sonora</a>
         </nav>
-        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir el menú" aria-expanded="false" aria-controls="drawer">
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
-        </button>
+      </div>
+      <div class="header-controls">
+        <div class="search" id="search">
+          <div class="search-field">
+            <input class="search-input" type="search" id="search-input"
+              placeholder="Buscar por nombre de actriz o de película"
+              aria-label="Buscar por nombre de actriz o de película" autocomplete="off" />
+            <button class="search-clear" id="search-clear" type="button" aria-label="Limpiar la búsqueda" hidden>
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-bar" id="filters">
+          <div class="filter-row">
+            <div class="filter-group">
+              <label class="filter-label" for="order-filter">Orden</label>
+              <select class="filter-select" id="order-filter">
+                <option value="alphabetical">Alfabético</option>
+                <option value="awards">Más premios</option>
+                <option value="recent">Más reciente</option>
+              </select>
+            </div>
+
+            <div class="filter-group" id="category-group">
+              <label class="filter-label" for="category-filter">Categoría</label>
+              <select class="filter-select" id="category-filter">
+                <option value="all">Todas</option>
+                <option value="lead">Principal</option>
+                <option value="supporting">Reparto</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label" for="decade-filter">Década</label>
+              <select class="filter-select" id="decade-filter"></select>
+            </div>
+
+            <div class="filter-group filter-group--end filter-group--columns">
+              <label class="filter-label" for="columns-range">Columnas</label>
+              <input class="columns-range" type="range" id="columns-range" min="4" max="6" step="1" value="4" />
+              <output class="columns-value" id="columns-value" for="columns-range">4</output>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
-  <div class="veil" id="veil"></div>
-
-  <aside class="drawer" id="drawer" aria-label="Menú de navegación" inert>
-    <button class="drawer-close" id="drawer-close" type="button" aria-label="Cerrar el menú">✕</button>
-    <nav class="menu" aria-label="Navegación principal">
-      <a class="menu-link" href="#filters">Ordenar</a>
-      <a class="menu-link" href="./" aria-current="page">Actrices</a>
-      <a class="menu-link" href="actors.html">Actores</a>
-      <a class="menu-link" href="#sources">Fuentes</a>
-    </nav>
-  </aside>
-
   <main class="container" id="main" tabindex="-1">
-    <section class="hero" aria-label="La gala">
-      <div class="ornament" aria-hidden="true"><span class="diamond"></span></div>
-      <p class="figures">98 ceremonias <span class="separator">·</span> 189 estatuillas <span class="separator">·</span> 162 actrices <span class="separator">·</span> 1927/28 — 2025</p>
-      <div class="ornament" aria-hidden="true"><span class="diamond"></span></div>
-    </section>
+    <p class="result-count" id="result-count" role="status"></p>
 
-    <div class="search" id="search">
-      <div class="search-field">
-        <input class="search-input" type="search" id="search-input" placeholder="Buscar por nombre de actriz o de película" aria-label="Buscar por nombre de actriz o de película" autocomplete="off">
-        <button class="search-clear" id="search-clear" type="button" aria-label="Limpiar la búsqueda" hidden>✕</button>
-      </div>
-      <p class="result-count" id="result-count" role="status"></p>
-    </div>
-
-    <div class="filter-bar" id="filters">
-      <div class="filter-row">
-        <div class="filter-group" role="group" aria-labelledby="order-label">
-          <span class="filter-label" id="order-label">Orden</span>
-          <div class="chip-row">
-            <button class="chip is-active" type="button" data-order="alphabetical" aria-pressed="true">Alfabético</button>
-            <button class="chip" type="button" data-order="awards" aria-pressed="false">Más premios</button>
-            <button class="chip" type="button" data-order="recent" aria-pressed="false">Más reciente</button>
-          </div>
-        </div>
-
-        <div class="filter-group filter-group--end filter-group--columns">
-          <label class="filter-label" for="columns-range">Columnas</label>
-          <input class="columns-range" type="range" id="columns-range" min="3" max="6" step="1" value="4">
-          <output class="columns-value" id="columns-value" for="columns-range">4</output>
-        </div>
-      </div>
-
-      <div class="filter-row">
-        <div class="filter-group" role="group" aria-labelledby="category-label">
-          <span class="filter-label" id="category-label">Categoría</span>
-          <div class="chip-row">
-            <button class="chip is-active" type="button" data-category="all" aria-pressed="true">Todas</button>
-            <button class="chip" type="button" data-category="lead" aria-pressed="false">Principal</button>
-            <button class="chip" type="button" data-category="supporting" aria-pressed="false">Reparto</button>
-          </div>
-        </div>
-
-        <div class="filter-group filter-group--end">
-          <label class="filter-label" for="decade-filter">Década</label>
-          <select class="filter-select" id="decade-filter"></select>
-        </div>
-      </div>
-    </div>
+    <div class="search-results" id="search-results" hidden></div>
 
     <section class="section" id="actresses" aria-labelledby="actresses-title">
       <h2 class="section-title" id="actresses-title">Actrices</h2>
@@ -106,15 +108,19 @@
 
     <div class="empty-state" id="empty-state" hidden></div>
 
-    <p class="tmdb-notice" id="sources">Este producto utiliza la API de TMDB pero no está avalado ni certificado por TMDB.<br>
-      Fotografía de fondo: <a href="https://unsplash.com/photos/S_oSMDZ5Kbg" rel="noopener">Mirko Fabian</a> en Unsplash.</p>
+    <p class="tmdb-notice" id="sources">
+      Este producto utiliza la API de TMDB pero no está avalado ni certificado por TMDB.<br />
+      Fotografía de fondo:
+      <a href="https://unsplash.com/photos/S_oSMDZ5Kbg" rel="noopener">Mirko Fabian</a> en
+      Unsplash.
+    </p>
   </main>
 
-  <dialog class="modal" id="person-modal" aria-labelledby="modal-title">
+  <dialog class="modal" id="entry-modal" aria-labelledby="modal-title">
     <div class="modal-panel">
       <button class="modal-close" type="button" aria-label="Cerrar">✕</button>
       <header class="modal-header">
-        <img class="modal-avatar" alt="" width="68" height="68">
+        <img class="modal-avatar" alt="" width="68" height="68" />
         <div>
           <h2 class="modal-title" id="modal-title"></h2>
           <p class="modal-meta"></p>
@@ -125,4 +131,5 @@
   </dialog>
 
 </body>
+
 </html>
